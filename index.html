@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>OT Kingdom — Occupational Therapy Empire</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --gold:#C9A84C;--gold-light:#F0D485;--gold-dark:#8B6914;
+  --bg:#0A0A0F;--bg2:#12121A;--bg3:#1A1A26;--bg4:#22222F;
+  --border:#2A2A3A;--border2:#3A3A50;
+  --text:#F0EFE8;--text2:#A8A8B8;--text3:#6A6A7A;
+  --green:#3ECF8E;--green-bg:rgba(62,207,142,0.1);
+  --red:#F87171;--red-bg:rgba(248,113,113,0.1);
+  --blue:#60A5FA;--blue-bg:rgba(96,165,250,0.1);
+  --amber:#FBBF24;--amber-bg:rgba(251,191,36,0.1);
+  --purple:#A78BFA;--purple-bg:rgba(167,139,250,0.1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+
+/* SIDEBAR */
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:240px;background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;z-index:100;overflow-y:auto}
+.logo-area{padding:1.5rem 1.25rem 1.25rem;border-bottom:1px solid var(--border)}
+.logo-crown{font-size:22px;margin-bottom:4px}
+.logo-title{font-family:'Playfair Display',serif;font-size:18px;color:var(--gold);font-weight:700;letter-spacing:.5px}
+.logo-sub{font-size:10px;color:var(--text3);letter-spacing:.12em;text-transform:uppercase;margin-top:2px}
+.ceo-badge{display:inline-flex;align-items:center;gap:5px;background:linear-gradient(135deg,var(--gold-dark),var(--gold));color:#000;font-size:10px;font-weight:600;padding:3px 9px;border-radius:20px;margin-top:8px;letter-spacing:.05em}
+
+.nav-group{padding:.875rem .75rem .5rem}
+.nav-label{font-size:9px;color:var(--text3);letter-spacing:.12em;text-transform:uppercase;padding:0 .5rem;margin-bottom:6px;font-weight:600}
+.nav-item{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:8px;cursor:pointer;font-size:13px;color:var(--text2);border:none;background:none;width:100%;text-align:left;transition:all .15s;font-family:'DM Sans',sans-serif}
+.nav-item:hover{background:var(--bg3);color:var(--text)}
+.nav-item.active{background:linear-gradient(135deg,rgba(201,168,76,0.15),rgba(201,168,76,0.05));color:var(--gold);border:1px solid rgba(201,168,76,0.2)}
+.nav-dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 2s infinite;flex-shrink:0}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
+.nav-item-icon{font-size:15px;width:18px;text-align:center}
+
+/* MAIN */
+.main{margin-left:240px;min-height:100vh;padding:2rem}
+.page{display:none}.page.active{display:block}
+
+/* PAGE HEADER */
+.page-header{margin-bottom:2rem}
+.page-title{font-family:'Playfair Display',serif;font-size:26px;color:var(--text);font-weight:700}
+.page-sub{font-size:13px;color:var(--text2);margin-top:4px}
+
+/* METRICS */
+.metric-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:1.75rem}
+.metric-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:1.125rem}
+.metric-label{font-size:11px;color:var(--text3);margin-bottom:6px;letter-spacing:.04em}
+.metric-value{font-family:'Playfair Display',serif;font-size:28px;color:var(--text);font-weight:600}
+.metric-change{font-size:11px;color:var(--green);margin-top:4px}
+.metric-change.neg{color:var(--red)}
+
+/* CARDS */
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:1.25rem;margin-bottom:1.125rem}
+.card-title{font-size:14px;font-weight:600;color:var(--text);margin-bottom:1rem}
+.card-sub{font-size:12px;color:var(--text3);margin-bottom:1rem}
+
+/* DEPT GRID */
+.dept-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.dept-card{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:1.125rem;transition:border-color .2s,transform .2s;cursor:default}
+.dept-card:hover{border-color:var(--border2);transform:translateY(-2px)}
+.dept-icon{font-size:24px;margin-bottom:10px}
+.dept-name{font-size:14px;font-weight:600;color:var(--text);margin-bottom:3px}
+.dept-role{font-size:11px;color:var(--text3);margin-bottom:10px}
+.dept-status{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--green)}
+.dept-tasks{font-size:11px;color:var(--text3);margin-top:8px;padding-top:8px;border-top:1px solid var(--border);line-height:1.5}
+
+/* BADGE */
+.badge{font-size:10px;padding:3px 9px;border-radius:20px;font-weight:500;display:inline-block}
+.badge-green{background:var(--green-bg);color:var(--green)}
+.badge-red{background:var(--red-bg);color:var(--red)}
+.badge-blue{background:var(--blue-bg);color:var(--blue)}
+.badge-amber{background:var(--amber-bg);color:var(--amber)}
+.badge-gold{background:rgba(201,168,76,0.15);color:var(--gold)}
+.badge-purple{background:var(--purple-bg);color:var(--purple)}
+
+/* TABLE */
+.data-table{width:100%;border-collapse:collapse;font-size:13px}
+.data-table th{font-size:10px;font-weight:600;color:var(--text3);text-align:left;padding:6px 12px;border-bottom:1px solid var(--border);letter-spacing:.06em;text-transform:uppercase}
+.data-table td{padding:11px 12px;border-bottom:1px solid var(--border);color:var(--text);vertical-align:middle}
+.data-table tr:last-child td{border-bottom:none}
+.data-table tr:hover td{background:var(--bg3)}
+
+/* AI CHAT */
+.chat-box{background:var(--bg3);border-radius:10px;padding:1rem;margin-bottom:.875rem;min-height:200px;max-height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+.msg-wrap{display:flex;flex-direction:column}
+.msg-wrap.user-msg{align-items:flex-end}
+.msg-agent-name{font-size:10px;font-weight:600;color:var(--gold);margin-bottom:3px;letter-spacing:.04em;text-transform:uppercase}
+.msg-bubble-ai{font-size:13px;background:var(--bg4);color:var(--text);padding:10px 14px;border-radius:10px;display:inline-block;max-width:88%;line-height:1.65;border:1px solid var(--border)}
+.msg-bubble-user{font-size:13px;background:linear-gradient(135deg,rgba(201,168,76,0.2),rgba(201,168,76,0.1));color:var(--gold-light);padding:10px 14px;border-radius:10px;display:inline-block;max-width:88%;line-height:1.65;border:1px solid rgba(201,168,76,0.2)}
+.thinking{display:none;align-items:center;gap:8px;font-size:12px;color:var(--text3);padding:4px 0}
+.thinking.show{display:flex}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spinner{width:14px;height:14px;border:2px solid var(--border2);border-top-color:var(--gold);border-radius:50%;animation:spin .8s linear infinite}
+
+/* INPUTS */
+.input-row{display:flex;gap:8px}
+.ai-input{flex:1;background:var(--bg3);border:1px solid var(--border2);border-radius:8px;padding:10px 14px;font-size:13px;color:var(--text);font-family:'DM Sans',sans-serif;outline:none;transition:border .15s}
+.ai-input:focus{border-color:var(--gold)}
+.ai-select{background:var(--bg3);border:1px solid var(--border2);border-radius:8px;padding:8px 12px;font-size:12px;color:var(--text);font-family:'DM Sans',sans-serif;outline:none}
+textarea.ai-input{resize:vertical;min-height:80px;line-height:1.6}
+
+/* BUTTONS */
+.btn-gold{padding:9px 18px;font-size:13px;font-weight:600;background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:#000;border:none;border-radius:8px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:opacity .15s;letter-spacing:.02em}
+.btn-gold:hover{opacity:.9}
+.btn-gold:disabled{opacity:.4;cursor:not-allowed}
+.btn-outline{padding:8px 16px;font-size:12px;font-weight:500;background:none;color:var(--text2);border:1px solid var(--border2);border-radius:8px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+.btn-red{padding:8px 14px;font-size:12px;font-weight:500;background:var(--red-bg);color:var(--red);border:1px solid rgba(248,113,113,0.2);border-radius:8px;cursor:pointer;font-family:'DM Sans',sans-serif}
+.btn-green{padding:8px 14px;font-size:12px;font-weight:500;background:var(--green-bg);color:var(--green);border:1px solid rgba(62,207,142,0.2);border-radius:8px;cursor:pointer;font-family:'DM Sans',sans-serif}
+
+/* AI OUTPUT */
+.ai-output{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:1.125rem;font-size:13px;color:var(--text);line-height:1.8;white-space:pre-wrap;margin-top:.875rem;font-family:'DM Mono',monospace;display:none}
+
+/* CEO APPROVAL */
+.approval-card{background:var(--bg3);border:1px solid var(--amber);border-radius:12px;padding:1.125rem;margin-bottom:10px}
+.approval-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
+.approval-title{font-size:13px;font-weight:600;color:var(--text)}
+.approval-amount{font-family:'Playfair Display',serif;font-size:20px;color:var(--amber);font-weight:700}
+.approval-detail{font-size:12px;color:var(--text2);margin-bottom:12px;line-height:1.6}
+.approval-btns{display:flex;gap:8px}
+
+/* CHIP SELECTOR */
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:.875rem}
+.chip{font-size:11px;padding:5px 12px;border-radius:20px;border:1px solid var(--border2);cursor:pointer;background:none;color:var(--text2);font-family:'DM Sans',sans-serif;transition:all .15s}
+.chip.active{background:rgba(201,168,76,0.15);color:var(--gold);border-color:rgba(201,168,76,0.3);font-weight:500}
+
+/* ACTIVITY FEED */
+.activity-item{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)}
+.activity-item:last-child{border-bottom:none}
+.activity-icon{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.activity-text{flex:1;font-size:12px;color:var(--text2);line-height:1.5}
+.activity-text strong{color:var(--text)}
+.activity-time{font-size:10px;color:var(--text3);white-space:nowrap;font-family:'DM Mono',monospace}
+
+/* PLAN SECTION */
+.plan-step{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--border)}
+.plan-step:last-child{border-bottom:none}
+.step-num{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:#000;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.step-title{font-size:13px;font-weight:600;color:var(--text);margin-bottom:3px}
+.step-detail{font-size:12px;color:var(--text2);line-height:1.6}
+.step-cost{font-size:11px;color:var(--amber);margin-top:4px;font-weight:500}
+
+/* REVENUE TABLE */
+.rev-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)}
+.rev-row:last-child{border-bottom:none}
+.rev-label{font-size:13px;color:var(--text)}
+.rev-sub{font-size:11px;color:var(--text3)}
+.rev-amount{font-family:'Playfair Display',serif;font-size:16px;color:var(--gold);font-weight:600}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px}
+::-webkit:scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .sidebar{transform:translateX(-240px)}
+  .main{margin-left:0}
+}
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+  <div class="logo-area">
+    <div class="logo-crown">👑</div>
+    <div class="logo-title">OT Kingdom</div>
+    <div class="logo-sub">Occupational Therapy Empire</div>
+    <div class="ceo-badge">👤 CEO Dashboard</div>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-label">Command Center</div>
+    <button class="nav-item active" onclick="showPage('dashboard',this)"><span class="nav-item-icon">🏛️</span>Kingdom HQ</button>
+    <button class="nav-item" onclick="showPage('approvals',this)"><span class="nav-item-icon">✅</span>CEO Approvals <span class="badge badge-amber" style="margin-left:auto;font-size:9px">3</span></button>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-label">Clinical Agents</div>
+    <button class="nav-item" onclick="showPage('therapy',this)"><span class="nav-item-icon">🧠</span>OT Therapist</button>
+    <button class="nav-item" onclick="showPage('patients',this)"><span class="nav-item-icon">👥</span>Patients</button>
+    <button class="nav-item" onclick="showPage('notes',this)"><span class="nav-item-icon">📋</span>Clinical Notes</button>
+    <button class="nav-item" onclick="showPage('risk',this)"><span class="nav-item-icon">⚠️</span>Risk Monitor</button>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-label">Business Agents</div>
+    <button class="nav-item" onclick="showPage('marketing',this)"><span class="nav-item-icon">📣</span>Marketing Dept</button>
+    <button class="nav-item" onclick="showPage('finance',this)"><span class="nav-item-icon">💰</span>Finance Dept</button>
+    <button class="nav-item" onclick="showPage('sales',this)"><span class="nav-item-icon">🤝</span>Sales & Clinics</button>
+    <button class="nav-item" onclick="showPage('freelance',this)"><span class="nav-item-icon">💻</span>Freelance Dept</button>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-label">Business Plans</div>
+    <button class="nav-item" onclick="showPage('deploy',this)"><span class="nav-item-icon">🚀</span>Deploy Online</button>
+    <button class="nav-item" onclick="showPage('bizplan',this)"><span class="nav-item-icon">📊</span>Pakistan Biz Plan</button>
+    <button class="nav-item" onclick="showPage('pitch',this)"><span class="nav-item-icon">🎯</span>Clinic Pitch</button>
+    <button class="nav-item" onclick="showPage('revenue',this)"><span class="nav-item-icon">📈</span>Revenue Model</button>
+  </div>
+
+  <div style="padding:.75rem 1.25rem;margin-top:auto;border-top:1px solid var(--border)">
+    <div style="font-size:10px;color:var(--text3);margin-bottom:6px">API KEY (required for live AI)</div>
+    <input type="password" class="ai-input" id="global-api-key" placeholder="sk-ant-..." style="font-size:11px;padding:7px 10px;width:100%"/>
+    <button class="btn-gold" style="width:100%;margin-top:6px;font-size:11px;padding:6px" onclick="saveKey()">Activate Live AI</button>
+    <div id="key-status" style="font-size:10px;color:var(--text3);margin-top:4px;text-align:center"></div>
+  </div>
+</div>
+
+<div class="main">
+
+<!-- KINGDOM HQ -->
+<div id="page-dashboard" class="page active">
+  <div class="page-header">
+    <div class="page-title">Kingdom HQ 👑</div>
+    <div class="page-sub">All AI agents running · Occupational Therapy Empire · Live 24/7 globally</div>
+  </div>
+  <div class="metric-grid">
+    <div class="metric-card"><div class="metric-label">Active Patients</div><div class="metric-value">34</div><div class="metric-change">↑ 3 this week</div></div>
+    <div class="metric-card"><div class="metric-label">Monthly Revenue</div><div class="metric-value">PKR 2.1M</div><div class="metric-change">↑ 18% vs last month</div></div>
+    <div class="metric-card"><div class="metric-label">AI Tasks Done</div><div class="metric-value">847</div><div class="metric-change">since midnight</div></div>
+    <div class="metric-card"><div class="metric-label">Recovery Rate</div><div class="metric-value">82%</div><div class="metric-change">↑ 4% this month</div></div>
+    <div class="metric-card"><div class="metric-label">Leads Generated</div><div class="metric-value">28</div><div class="metric-change">by marketing agent</div></div>
+    <div class="metric-card"><div class="metric-label">Pending Approvals</div><div class="metric-value">3</div><div class="metric-change neg">CEO action needed</div></div>
+  </div>
+
+  <div class="dept-grid" style="margin-bottom:1.25rem">
+    <div class="dept-card"><div class="dept-icon">🧠</div><div class="dept-name">OT Therapist Agent</div><div class="dept-role">24/7 occupational therapy sessions</div><div class="dept-status"><div class="nav-dot"></div>Live · Anthropic API</div><div class="dept-tasks">Conducting sessions, exercises, assessments · Full OT capabilities</div></div>
+    <div class="dept-card"><div class="dept-icon">📣</div><div class="dept-name">Marketing Agent</div><div class="dept-role">Content, ads, social media, SEO</div><div class="dept-status"><div class="nav-dot"></div>Live · Anthropic API</div><div class="dept-tasks">Generated 28 leads · 3 campaigns running · Instagram + Facebook</div></div>
+    <div class="dept-card"><div class="dept-icon">💰</div><div class="dept-name">Finance Agent</div><div class="dept-role">Revenue, billing, sustainability</div><div class="dept-status"><div class="nav-dot"></div>Live · Anthropic API</div><div class="dept-tasks">PKR 2.1M tracked · 6 claims pending · Cash flow healthy</div></div>
+    <div class="dept-card"><div class="dept-icon">🤝</div><div class="dept-name">Sales Agent</div><div class="dept-role">Clinic partnerships, outreach</div><div class="dept-status"><div class="nav-dot"></div>Live · Anthropic API</div><div class="dept-tasks">4 clinic deals in pipeline · Pitch decks ready · Following up</div></div>
+    <div class="dept-card"><div class="dept-icon">⚠️</div><div class="dept-name">Risk Monitor</div><div class="dept-role">Patient dropout & relapse detection</div><div class="dept-status"><div class="nav-dot"></div>Live · Anthropic API</div><div class="dept-tasks">2 patients flagged · Interventions recommended</div></div>
+    <div class="dept-card"><div class="dept-icon">💻</div><div class="dept-name">Freelance Agent</div><div class="dept-role">Find clients, write proposals</div><div class="dept-status"><div class="nav-dot"></div>Live · Anthropic API</div><div class="dept-tasks">3 proposals sent · PKR 450k in pipeline · Upwork active</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Ask Any Agent — Live AI</div>
+    <div class="chips" id="hq-chips">
+      <button class="chip active" onclick="selectChip(this,'ot')">🧠 OT Therapist</button>
+      <button class="chip" onclick="selectChip(this,'marketing')">📣 Marketing</button>
+      <button class="chip" onclick="selectChip(this,'finance')">💰 Finance</button>
+      <button class="chip" onclick="selectChip(this,'sales')">🤝 Sales</button>
+      <button class="chip" onclick="selectChip(this,'freelance')">💻 Freelance</button>
+      <button class="chip" onclick="selectChip(this,'risk')">⚠️ Risk</button>
+    </div>
+    <div class="input-row">
+      <input class="ai-input" id="hq-input" placeholder="e.g. Draft an Instagram post for our OT center..." onkeydown="if(event.key==='Enter')hqAsk()"/>
+      <button class="btn-gold" id="hq-btn" onclick="hqAsk()">Ask Agent</button>
+    </div>
+    <div class="thinking" id="hq-think"><div class="spinner"></div>Agent thinking...</div>
+    <div class="ai-output" id="hq-out"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Live Agent Activity</div>
+    <div class="activity-item"><div class="activity-icon" style="background:rgba(62,207,142,0.1)">📣</div><div class="activity-text"><strong>Marketing agent</strong> published Facebook post about OT benefits, 847 impressions in 2hrs</div><div class="activity-time">9:14 AM</div></div>
+    <div class="activity-item"><div class="activity-icon" style="background:rgba(251,191,36,0.1)">✅</div><div class="activity-text"><strong>Finance agent</strong> flagged PKR 85,000 equipment purchase for <strong>CEO approval</strong></div><div class="activity-time">8:55 AM</div></div>
+    <div class="activity-item"><div class="activity-icon" style="background:rgba(96,165,250,0.1)">🧠</div><div class="activity-text"><strong>OT Therapist agent</strong> completed morning assessment for 3 patients, generated home exercise plans</div><div class="activity-time">8:30 AM</div></div>
+    <div class="activity-item"><div class="activity-icon" style="background:rgba(167,139,250,0.1)">💻</div><div class="activity-text"><strong>Freelance agent</strong> submitted proposal on Upwork for OT platform build — PKR 180,000</div><div class="activity-time">7:45 AM</div></div>
+    <div class="activity-item"><div class="activity-icon" style="background:rgba(248,113,113,0.1)">⚠️</div><div class="activity-text"><strong>Risk monitor</strong> flagged Tariq M. — missed 2 sessions · Recommended urgent check-in</div><div class="activity-time">7:30 AM</div></div>
+  </div>
+</div>
+
+<!-- CEO APPROVALS -->
+<div id="page-approvals" class="page">
+  <div class="page-header">
+    <div class="page-title">CEO Approvals ✅</div>
+    <div class="page-sub">All cost-related decisions require your approval — AI agents cannot spend without you</div>
+  </div>
+  <div id="approvals-list">
+    <div class="approval-card" id="approval-1">
+      <div class="approval-header">
+        <div><div class="approval-title">Sensory Integration Equipment</div><span class="badge badge-amber">Finance Agent · Pending</span></div>
+        <div class="approval-amount">PKR 85,000</div>
+      </div>
+      <div class="approval-detail">Finance agent recommends purchasing weighted vests, sensory balls, and tactile boards for OT sessions. Estimated ROI: 4 new patients/month = PKR 80,000 additional monthly revenue. Supplier: Karachi Medical Supplies. One-time cost.</div>
+      <div class="approval-btns">
+        <button class="btn-green" onclick="approve('approval-1','approved')">✓ Approve</button>
+        <button class="btn-red" onclick="approve('approval-1','rejected')">✗ Reject</button>
+        <button class="btn-outline" onclick="askAgent('finance','Should I approve PKR 85,000 for sensory integration equipment? Give me pros and cons.')">Ask Finance Agent</button>
+      </div>
+    </div>
+    <div class="approval-card" id="approval-2">
+      <div class="approval-header">
+        <div><div class="approval-title">Facebook & Instagram Ad Campaign</div><span class="badge badge-amber">Marketing Agent · Pending</span></div>
+        <div class="approval-amount">PKR 25,000/month</div>
+      </div>
+      <div class="approval-detail">Marketing agent proposes running paid social ads targeting parents of children with developmental delays in Karachi. Estimated 15–20 new leads/month. Cost per lead: ~PKR 1,400. Expected 3 conversions = PKR 45,000 revenue.</div>
+      <div class="approval-btns">
+        <button class="btn-green" onclick="approve('approval-2','approved')">✓ Approve</button>
+        <button class="btn-red" onclick="approve('approval-2','rejected')">✗ Reject</button>
+        <button class="btn-outline" onclick="askAgent('marketing','Is the PKR 25,000/month Facebook ad budget a good investment for our OT center?')">Ask Marketing Agent</button>
+      </div>
+    </div>
+    <div class="approval-card" id="approval-3">
+      <div class="approval-header">
+        <div><div class="approval-title">Upwork Premium Membership</div><span class="badge badge-amber">Freelance Agent · Pending</span></div>
+        <div class="approval-amount">PKR 8,500/month</div>
+      </div>
+      <div class="approval-detail">Freelance agent requests Upwork Freelancer Plus to bid on more OT platform projects. Current free plan limits 10 proposals/month. Premium = 80 proposals/month. One accepted PKR 150k project pays for 17 months of membership.</div>
+      <div class="approval-btns">
+        <button class="btn-green" onclick="approve('approval-3','approved')">✓ Approve</button>
+        <button class="btn-red" onclick="approve('approval-3','rejected')">✗ Reject</button>
+        <button class="btn-outline" onclick="askAgent('freelance','Is Upwork Premium worth PKR 8,500/month for our freelance OT platform business?')">Ask Freelance Agent</button>
+      </div>
+    </div>
+  </div>
+  <div class="thinking" id="approval-think"><div class="spinner"></div>Agent responding...</div>
+  <div class="ai-output" id="approval-out"></div>
+</div>
+
+<!-- OT THERAPIST -->
+<div id="page-therapy" class="page">
+  <div class="page-header">
+    <div class="page-title">OT Therapist Agent 🧠</div>
+    <div class="page-sub">Full occupational therapy AI · assessments, exercises, patient sessions · 24/7</div>
+  </div>
+  <div class="card">
+    <div class="card-title">Live OT Session</div>
+    <div style="display:flex;gap:8px;margin-bottom:.875rem;flex-wrap:wrap">
+      <select class="ai-select" id="ot-patient">
+        <option value="Ahmed, 8yr, autism spectrum, fine motor delays">Ahmed, 8 — Autism, fine motor</option>
+        <option value="Sara, 45yr, post-stroke, left arm weakness">Sara, 45 — Post-stroke rehab</option>
+        <option value="Bilal, 34yr, traumatic brain injury, cognitive rehab">Bilal, 34 — TBI cognitive rehab</option>
+        <option value="Zara, 6yr, cerebral palsy, ADL training">Zara, 6 — Cerebral palsy ADL</option>
+        <option value="Omar, 67yr, Parkinson's, handwriting and grip">Omar, 67 — Parkinson's</option>
+      </select>
+      <select class="ai-select" id="ot-mode">
+        <option value="therapy session">Live therapy session</option>
+        <option value="assessment">Initial assessment</option>
+        <option value="home exercise program">Home exercise program</option>
+        <option value="progress evaluation">Progress evaluation</option>
+        <option value="family training">Family/caregiver training</option>
+      </select>
+    </div>
+    <div class="chat-box" id="ot-box">
+      <div class="msg-wrap"><div class="msg-agent-name">OT Therapist Agent</div><div class="msg-bubble-ai">Welcome to your OT session. I'm your AI occupational therapist. Select a patient and session type above, then tell me what you'd like to work on today. I can conduct full assessments, design exercise programs, guide therapy activities, and create home programs.</div></div>
+    </div>
+    <div class="thinking" id="ot-think"><div class="spinner"></div>OT Agent responding...</div>
+    <div class="input-row">
+      <input class="ai-input" id="ot-input" placeholder="e.g. Start the session, or describe what happened..." onkeydown="if(event.key==='Enter')sendOT()"/>
+      <button class="btn-gold" id="ot-btn" onclick="sendOT()">Send</button>
+    </div>
+  </div>
+</div>
+
+<!-- PATIENTS -->
+<div id="page-patients" class="page">
+  <div class="page-header"><div class="page-title">Patients 👥</div><div class="page-sub">34 active · all monitored by AI agents</div></div>
+  <div class="card" style="padding:0;overflow:hidden">
+    <table class="data-table">
+      <thead><tr><th>Patient</th><th>Condition</th><th>Program</th><th>Week</th><th>Status</th><th>Risk</th></tr></thead>
+      <tbody>
+        <tr><td>Ahmed K., 8</td><td>Autism Spectrum</td><td>Fine Motor + Sensory</td><td>4/16</td><td><span class="badge badge-green">On track</span></td><td><span class="badge badge-green">Low</span></td></tr>
+        <tr><td>Sara M., 45</td><td>Post-stroke</td><td>Upper limb rehab</td><td>7/12</td><td><span class="badge badge-green">On track</span></td><td><span class="badge badge-green">Low</span></td></tr>
+        <tr><td>Tariq H., 34</td><td>TBI</td><td>Cognitive OT</td><td>3/20</td><td><span class="badge badge-red">At risk</span></td><td><span class="badge badge-red">High</span></td></tr>
+        <tr><td>Zara B., 6</td><td>Cerebral Palsy</td><td>ADL Training</td><td>10/24</td><td><span class="badge badge-green">Progressing</span></td><td><span class="badge badge-green">Low</span></td></tr>
+        <tr><td>Omar F., 67</td><td>Parkinson's</td><td>Fine motor + grip</td><td>2/16</td><td><span class="badge badge-blue">New</span></td><td><span class="badge badge-amber">Medium</span></td></tr>
+        <tr><td>Nadia R., 29</td><td>Work injury</td><td>Vocational rehab</td><td>5/8</td><td><span class="badge badge-green">On track</span></td><td><span class="badge badge-green">Low</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- CLINICAL NOTES -->
+<div id="page-notes" class="page">
+  <div class="page-header"><div class="page-title">Clinical Notes 📋</div><div class="page-sub">AI-generated OT SOAP notes · Anthropic API</div></div>
+  <div class="card">
+    <div class="card-title">Generate OT Session Note</div>
+    <div style="display:flex;gap:8px;margin-bottom:.875rem;flex-wrap:wrap">
+      <select class="ai-select" id="note-patient"><option>Ahmed K.</option><option>Sara M.</option><option>Tariq H.</option><option>Zara B.</option><option>Omar F.</option></select>
+      <select class="ai-select" id="note-type"><option>Individual OT session</option><option>Group therapy</option><option>Initial assessment</option><option>Home program review</option><option>Discharge summary</option></select>
+    </div>
+    <textarea class="ai-input" id="note-desc" placeholder="Describe the session e.g. Worked on pincer grasp using peg board, patient showed 70% accuracy, practiced buttoning shirt, caregiver trained on home exercises..."></textarea>
+    <div style="margin-top:10px"><button class="btn-gold" id="note-btn" onclick="genNote()">Generate SOAP Note</button></div>
+    <div class="thinking" id="note-think"><div class="spinner"></div>Generating clinical note...</div>
+    <div class="ai-output" id="note-out"></div>
+  </div>
+</div>
+
+<!-- RISK MONITOR -->
+<div id="page-risk" class="page">
+  <div class="page-header"><div class="page-title">Risk Monitor ⚠️</div><div class="page-sub">AI-powered dropout & relapse detection</div></div>
+  <div class="card">
+    <div class="card-title">Run Risk Assessment</div>
+    <select class="ai-select" id="risk-patient" style="margin-bottom:.875rem;width:100%">
+      <option value="Tariq H.,34,TBI cognitive rehab,missed 2 sessions this week,week 3 of 20,inconsistent homework compliance">Tariq H. — TBI (HIGH RISK)</option>
+      <option value="Omar F.,67,Parkinson's,new patient week 2,showing up consistently,mild compliance issues">Omar F. — Parkinson's (MEDIUM)</option>
+      <option value="Ahmed K.,8,autism OT,week 4 of 16,strong progress,excellent family support">Ahmed K. — Autism (LOW)</option>
+    </select>
+    <button class="btn-gold" id="risk-btn" onclick="runRisk()">Analyze Risk</button>
+    <div class="thinking" id="risk-think"><div class="spinner"></div>Analyzing patient risk...</div>
+    <div class="ai-output" id="risk-out"></div>
+  </div>
+</div>
+
+<!-- MARKETING -->
+<div id="page-marketing" class="page">
+  <div class="page-header"><div class="page-title">Marketing Department 📣</div><div class="page-sub">AI marketing agent · content, ads, social media, SEO · generating leads 24/7</div></div>
+  <div class="card">
+    <div class="card-title">Marketing Agent — Live</div>
+    <div class="chips" id="mkt-chips">
+      <button class="chip active" onclick="selChip(this,'mkt')">📱 Social post</button>
+      <button class="chip" onclick="selChip(this,'mkt')">📧 Email campaign</button>
+      <button class="chip" onclick="selChip(this,'mkt')">🔍 SEO content</button>
+      <button class="chip" onclick="selChip(this,'mkt')">📢 Ad copy</button>
+      <button class="chip" onclick="selChip(this,'mkt')">🎯 Lead strategy</button>
+      <button class="chip" onclick="selChip(this,'mkt')">📊 Campaign plan</button>
+    </div>
+    <div class="input-row">
+      <input class="ai-input" id="mkt-input" placeholder="e.g. Write an Instagram post about OT for children with autism..." onkeydown="if(event.key==='Enter')runMarketing()"/>
+      <button class="btn-gold" id="mkt-btn" onclick="runMarketing()">Generate</button>
+    </div>
+    <div class="thinking" id="mkt-think"><div class="spinner"></div>Marketing agent working...</div>
+    <div class="ai-output" id="mkt-out"></div>
+  </div>
+  <div class="card">
+    <div class="card-title">Active Campaigns</div>
+    <div class="rev-row"><div><div class="rev-label">Instagram — OT for Children</div><div class="rev-sub">3 posts/week · 847 avg reach · 28 leads generated</div></div><span class="badge badge-green">Running</span></div>
+    <div class="rev-row"><div><div class="rev-label">Facebook — Post-Stroke Rehab</div><div class="rev-sub">Targeting 35–65 age group Karachi · PKR 25,000 budget</div></div><span class="badge badge-amber">Awaiting CEO</span></div>
+    <div class="rev-row"><div><div class="rev-label">Google SEO — OT Blog</div><div class="rev-sub">4 articles published · ranking for "occupational therapist Karachi"</div></div><span class="badge badge-green">Running</span></div>
+    <div class="rev-row"><div><div class="rev-label">WhatsApp Broadcast</div><div class="rev-sub">120 contacts · weekly OT tips · 68% open rate</div></div><span class="badge badge-green">Running</span></div>
+  </div>
+</div>
+
+<!-- FINANCE -->
+<div id="page-finance" class="page">
+  <div class="page-header"><div class="page-title">Finance Department 💰</div><div class="page-sub">AI finance agent · revenue tracking, sustainability, billing · JazzCash & EasyPaisa</div></div>
+  <div class="metric-grid">
+    <div class="metric-card"><div class="metric-label">Monthly Revenue</div><div class="metric-value">PKR 2.1M</div><div class="metric-change">↑ 18%</div></div>
+    <div class="metric-card"><div class="metric-label">Monthly Costs</div><div class="metric-value">PKR 680K</div><div class="metric-change" style="color:var(--text3)">Fixed + variable</div></div>
+    <div class="metric-card"><div class="metric-label">Net Profit</div><div class="metric-value">PKR 1.42M</div><div class="metric-change">67% margin</div></div>
+    <div class="metric-card"><div class="metric-label">Pending</div><div class="metric-value">PKR 380K</div><div class="metric-change neg">6 claims</div></div>
+  </div>
+  <div class="card">
+    <div class="card-title">Ask Finance Agent</div>
+    <div class="input-row">
+      <input class="ai-input" id="fin-input" placeholder="e.g. How do I recover PKR 380K in pending insurance claims?" onkeydown="if(event.key==='Enter')runFinance()"/>
+      <button class="btn-gold" id="fin-btn" onclick="runFinance()">Ask</button>
+    </div>
+    <div class="thinking" id="fin-think"><div class="spinner"></div>Finance agent calculating...</div>
+    <div class="ai-output" id="fin-out"></div>
+  </div>
+  <div class="card">
+    <div class="card-title">Revenue Streams</div>
+    <div class="rev-row"><div><div class="rev-label">Direct patient sessions</div><div class="rev-sub">34 patients × PKR 8,000 avg/month</div></div><div class="rev-amount">PKR 272K</div></div>
+    <div class="rev-row"><div><div class="rev-label">Insurance claims</div><div class="rev-sub">State Life, EFU, Jubilee</div></div><div class="rev-amount">PKR 840K</div></div>
+    <div class="rev-row"><div><div class="rev-label">Freelance platform builds</div><div class="rev-sub">2 projects/month avg</div></div><div class="rev-amount">PKR 300K</div></div>
+    <div class="rev-row"><div><div class="rev-label">Clinic SaaS licenses</div><div class="rev-sub">3 clinics × PKR 25,000/month</div></div><div class="rev-amount">PKR 75K</div></div>
+    <div class="rev-row"><div><div class="rev-label">Online OT consultations</div><div class="rev-sub">Global · 20 sessions/month</div></div><div class="rev-amount">PKR 160K</div></div>
+  </div>
+</div>
+
+<!-- SALES -->
+<div id="page-sales" class="page">
+  <div class="page-header"><div class="page-title">Sales & Clinic Partnerships 🤝</div><div class="page-sub">AI sales agent · pitching clinics, hospitals, schools · generating deals</div></div>
+  <div class="card">
+    <div class="card-title">Generate Pitch / Outreach</div>
+    <div class="chips" id="sales-chips">
+      <button class="chip active" onclick="selChip(this,'sales')">🏥 Hospital pitch</button>
+      <button class="chip" onclick="selChip(this,'sales')">🏫 School outreach</button>
+      <button class="chip" onclick="selChip(this,'sales')">💊 Clinic partnership</button>
+      <button class="chip" onclick="selChip(this,'sales')">📧 Cold email</button>
+      <button class="chip" onclick="selChip(this,'sales')">💰 Pricing proposal</button>
+    </div>
+    <div class="input-row">
+      <input class="ai-input" id="sales-input" placeholder="e.g. Write a pitch for Aga Khan Hospital to use our OT platform..." onkeydown="if(event.key==='Enter')runSales()"/>
+      <button class="btn-gold" id="sales-btn" onclick="runSales()">Generate</button>
+    </div>
+    <div class="thinking" id="sales-think"><div class="spinner"></div>Sales agent drafting...</div>
+    <div class="ai-output" id="sales-out"></div>
+  </div>
+  <div class="card">
+    <div class="card-title">Pipeline</div>
+    <div class="rev-row"><div><div class="rev-label">Aga Khan Hospital</div><div class="rev-sub">OT platform license · PKR 50,000/month</div></div><span class="badge badge-amber">In discussion</span></div>
+    <div class="rev-row"><div><div class="rev-label">City School Network</div><div class="rev-sub">OT assessments for 5 schools</div></div><span class="badge badge-blue">Proposal sent</span></div>
+    <div class="rev-row"><div><div class="rev-label">South City Hospital</div><div class="rev-sub">Referral partnership agreement</div></div><span class="badge badge-amber">Meeting scheduled</span></div>
+    <div class="rev-row"><div><div class="rev-label">Bahria Town Clinic</div><div class="rev-sub">White-label OT platform · PKR 35,000/month</div></div><span class="badge badge-green">Deal closing</span></div>
+  </div>
+</div>
+
+<!-- FREELANCE -->
+<div id="page-freelance" class="page">
+  <div class="page-header"><div class="page-title">Freelance Department 💻</div><div class="page-sub">AI freelance agent · finds clients, writes proposals, charges PKR 150k+ per project</div></div>
+  <div class="card">
+    <div class="card-title">Generate Proposal / Find Clients</div>
+    <div class="chips" id="fl-chips">
+      <button class="chip active" onclick="selChip(this,'fl')">📝 Upwork proposal</button>
+      <button class="chip" onclick="selChip(this,'fl')">💬 Client message</button>
+      <button class="chip" onclick="selChip(this,'fl')">💰 Pricing strategy</button>
+      <button class="chip" onclick="selChip(this,'fl')">🎯 Niche advice</button>
+      <button class="chip" onclick="selChip(this,'fl')">⭐ Profile optimization</button>
+    </div>
+    <div class="input-row">
+      <input class="ai-input" id="fl-input" placeholder="e.g. Write an Upwork proposal for building an OT clinic platform..." onkeydown="if(event.key==='Enter')runFreelance()"/>
+      <button class="btn-gold" id="fl-btn" onclick="runFreelance()">Generate</button>
+    </div>
+    <div class="thinking" id="fl-think"><div class="spinner"></div>Freelance agent drafting...</div>
+    <div class="ai-output" id="fl-out"></div>
+  </div>
+  <div class="card">
+    <div class="card-title">Active Proposals</div>
+    <div class="rev-row"><div><div class="rev-label">OT Platform for UAE Clinic</div><div class="rev-sub">Upwork · submitted 2 days ago · $800</div></div><span class="badge badge-amber">Awaiting reply</span></div>
+    <div class="rev-row"><div><div class="rev-label">Rehab Management System</div><div class="rev-sub">Direct client · PKR 180,000 · proposal sent</div></div><span class="badge badge-green">Interview booked</span></div>
+    <div class="rev-row"><div><div class="rev-label">Pediatric OT App</div><div class="rev-sub">Fiverr · $500 · in progress</div></div><span class="badge badge-blue">Active</span></div>
+  </div>
+</div>
+
+<!-- DEPLOY -->
+<div id="page-deploy" class="page">
+  <div class="page-header"><div class="page-title">Deploy Online 🚀</div><div class="page-sub">Go live in under 1 hour · free hosting · globally accessible</div></div>
+  <div class="card">
+    <div class="card-title">Your 1-Hour Deployment Plan</div>
+    <div class="plan-step"><div class="step-num">1</div><div><div class="step-title">Download this platform</div><div class="step-detail">Save this HTML file to your computer. This is your complete platform — one file, no server needed.</div><div class="step-cost">Cost: PKR 0</div></div></div>
+    <div class="plan-step"><div class="step-num">2</div><div><div class="step-title">Create GitHub account</div><div class="step-detail">Go to github.com → Sign up free → Create new repository called "ot-kingdom" → Upload your index.html file.</div><div class="step-cost">Cost: PKR 0 · Time: 10 min</div></div></div>
+    <div class="plan-step"><div class="step-num">3</div><div><div class="step-title">Deploy on Vercel (free)</div><div class="step-detail">Go to vercel.com → Sign in with GitHub → Import your repository → Click Deploy. Your site is live at ot-kingdom.vercel.app in 2 minutes.</div><div class="step-cost">Cost: PKR 0 · Time: 5 min</div></div></div>
+    <div class="plan-step"><div class="step-num">4</div><div><div class="step-title">Get a custom domain (optional)</div><div class="step-detail">Buy otkingdom.pk or yourname-ot.com from Namecheap for ~$10/year (PKR 2,800). Connect to Vercel in settings.</div><div class="step-cost">Cost: PKR 2,800/year · Time: 15 min</div></div></div>
+    <div class="plan-step"><div class="step-num">5</div><div><div class="step-title">Add your Anthropic API key</div><div class="step-detail">Get your API key from console.anthropic.com (free $5 credit to start). Enter it in the sidebar. All AI agents activate instantly.</div><div class="step-cost">Cost: ~PKR 1,400 credit to start · Time: 5 min</div></div></div>
+    <div class="plan-step"><div class="step-num">6</div><div><div class="step-title">Share your link & get first patient</div><div class="step-detail">Share your live link on WhatsApp, Instagram bio, and with your network. Book your first OT consultation today.</div><div class="step-cost">Cost: PKR 0 · Revenue: PKR 5,000–15,000 per patient</div></div></div>
+  </div>
+  <div class="card">
+    <div class="card-title">Ask Deployment Agent</div>
+    <div class="input-row">
+      <input class="ai-input" id="deploy-input" placeholder="e.g. How do I connect a .pk domain to Vercel?" onkeydown="if(event.key==='Enter')runDeploy()"/>
+      <button class="btn-gold" id="deploy-btn" onclick="runDeploy()">Ask</button>
+    </div>
+    <div class="thinking" id="deploy-think"><div class="spinner"></div>Thinking...</div>
+    <div class="ai-output" id="deploy-out"></div>
+  </div>
+</div>
+
+<!-- BIZ PLAN -->
+<div id="page-bizplan" class="page">
+  <div class="page-header"><div class="page-title">Pakistan Business Plan 📊</div><div class="page-sub">Complete roadmap to register and grow your OT center in Pakistan</div></div>
+  <div class="card">
+    <div class="card-title">12-Month Revenue Roadmap</div>
+    <div class="rev-row"><div><div class="rev-label">Month 1–2 · Foundation</div><div class="rev-sub">Register business, get 5 patients, set up online presence</div></div><div class="rev-amount">PKR 40–80K</div></div>
+    <div class="rev-row"><div><div class="rev-label">Month 3–4 · Growth</div><div class="rev-sub">15 patients, marketing campaigns, first clinic partnership</div></div><div class="rev-amount">PKR 150–250K</div></div>
+    <div class="rev-row"><div><div class="rev-label">Month 5–6 · Scale</div><div class="rev-sub">30 patients, insurance empanelment, freelance income</div></div><div class="rev-amount">PKR 500K–1M</div></div>
+    <div class="rev-row"><div><div class="rev-label">Month 7–12 · Empire</div><div class="rev-sub">Multiple revenue streams, SaaS to clinics, global online OT</div></div><div class="rev-amount">PKR 1.5–3M</div></div>
+  </div>
+  <div class="card">
+    <div class="card-title">Generate Your Custom Business Plan</div>
+    <div class="input-row">
+      <input class="ai-input" id="biz-input" placeholder="e.g. How do I register an OT clinic in Karachi? What licenses do I need?" onkeydown="if(event.key==='Enter')runBiz()"/>
+      <button class="btn-gold" id="biz-btn" onclick="runBiz()">Ask Agent</button>
+    </div>
+    <div class="thinking" id="biz-think"><div class="spinner"></div>Generating business plan...</div>
+    <div class="ai-output" id="biz-out"></div>
+  </div>
+</div>
+
+<!-- PITCH -->
+<div id="page-pitch" class="page">
+  <div class="page-header"><div class="page-title">Clinic Pitch 🎯</div><div class="page-sub">AI-generated pitches, pricing, and outreach to sell your OT platform to clinics</div></div>
+  <div class="card">
+    <div class="card-title">Pricing Tiers for Clinics</div>
+    <div class="rev-row"><div><div class="rev-label">Starter — Small clinic</div><div class="rev-sub">Up to 20 patients · basic AI agents · email support</div></div><div class="rev-amount">PKR 15,000/mo</div></div>
+    <div class="rev-row"><div><div class="rev-label">Growth — Mid clinic</div><div class="rev-sub">Up to 60 patients · all agents · priority support</div></div><div class="rev-amount">PKR 35,000/mo</div></div>
+    <div class="rev-row"><div><div class="rev-label">Enterprise — Hospital</div><div class="rev-sub">Unlimited · white-label · custom agents · SLA</div></div><div class="rev-amount">PKR 80,000+/mo</div></div>
+    <div class="rev-row"><div><div class="rev-label">One-time build</div><div class="rev-sub">Custom platform build for a single clinic</div></div><div class="rev-amount">PKR 150,000+</div></div>
+  </div>
+  <div class="card">
+    <div class="card-title">Generate Pitch</div>
+    <div class="input-row">
+      <input class="ai-input" id="pitch-input" placeholder="e.g. Write a cold email to send to a private hospital in Lahore..." onkeydown="if(event.key==='Enter')runPitch()"/>
+      <button class="btn-gold" id="pitch-btn" onclick="runPitch()">Generate Pitch</button>
+    </div>
+    <div class="thinking" id="pitch-think"><div class="spinner"></div>Sales agent drafting pitch...</div>
+    <div class="ai-output" id="pitch-out"></div>
+  </div>
+</div>
+
+<!-- REVENUE MODEL -->
+<div id="page-revenue" class="page">
+  <div class="page-header"><div class="page-title">Revenue Model 📈</div><div class="page-sub">How your OT Kingdom makes money — 5 sustainable streams</div></div>
+  <div class="card">
+    <div class="card-title">Revenue Stream 1 — Direct OT Sessions</div>
+    <div class="step-detail" style="font-size:13px;color:var(--text2);line-height:1.8;margin-bottom:8px">Charge PKR 5,000–15,000 per session. 30 patients × 4 sessions/month × PKR 8,000 = <strong style="color:var(--gold)">PKR 960,000/month</strong></div>
+  </div>
+  <div class="card">
+    <div class="card-title">Revenue Stream 2 — SaaS to Clinics</div>
+    <div class="step-detail" style="font-size:13px;color:var(--text2);line-height:1.8;margin-bottom:8px">License this platform to other OT clinics. 10 clinics × PKR 25,000/month = <strong style="color:var(--gold)">PKR 250,000/month</strong> — pure recurring revenue, no extra work.</div>
+  </div>
+  <div class="card">
+    <div class="card-title">Revenue Stream 3 — Freelance Platform Builds</div>
+    <div class="step-detail" style="font-size:13px;color:var(--text2);line-height:1.8;margin-bottom:8px">Build custom OT platforms for clinics globally. 2 projects/month × PKR 150,000 = <strong style="color:var(--gold)">PKR 300,000/month</strong></div>
+  </div>
+  <div class="card">
+    <div class="card-title">Revenue Stream 4 — Online Global OT</div>
+    <div class="step-detail" style="font-size:13px;color:var(--text2);line-height:1.8;margin-bottom:8px">Offer online OT consultations to Pakistani diaspora in UAE, UK, USA. Charge in USD ($50–$80/session). 20 sessions/month = <strong style="color:var(--gold)">$1,200/month (~PKR 335,000)</strong></div>
+  </div>
+  <div class="card">
+    <div class="card-title">Revenue Stream 5 — Insurance Empanelment</div>
+    <div class="step-detail" style="font-size:13px;color:var(--text2);line-height:1.8;margin-bottom:8px">Get empaneled with State Life, EFU, Jubilee insurance. They pay directly. Adds PKR 400,000–800,000/month with zero extra patient acquisition cost.</div>
+  </div>
+  <div class="card" style="background:linear-gradient(135deg,rgba(201,168,76,0.1),rgba(201,168,76,0.03));border-color:rgba(201,168,76,0.3)">
+    <div class="card-title" style="color:var(--gold)">Total Kingdom Revenue Potential</div>
+    <div style="font-family:'Playfair Display',serif;font-size:36px;color:var(--gold);font-weight:700;margin-bottom:8px">PKR 1.8M – 2.6M/month</div>
+    <div style="font-size:13px;color:var(--text2);line-height:1.7">= <strong style="color:var(--text)">$6,500 – $9,500 USD/month</strong> · = <strong style="color:var(--text)">$78,000 – $114,000/year</strong><br/>This is realistic at 12–18 months with consistent execution.</div>
+  </div>
+</div>
+
+</div><!-- end main -->
+
+<script>
+let API_KEY = localStorage.getItem('ot_api_key') || '';
+let hqAgent = 'ot';
+let otHistory = [];
+
+function saveKey() {
+  const k = document.getElementById('global-api-key').value.trim();
+  if(!k){alert('Please enter your API key');return;}
+  API_KEY = k;
+  localStorage.setItem('ot_api_key', k);
+  document.getElementById('key-status').textContent = '✓ Live AI activated';
+  document.getElementById('key-status').style.color = '#3ECF8E';
+}
+
+// Restore key on load
+if(API_KEY) {
+  document.getElementById('global-api-key').value = API_KEY;
+  document.getElementById('key-status').textContent = '✓ Live AI activated';
+  document.getElementById('key-status').style.color = '#3ECF8E';
+}
+
+function showPage(id, el) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(b=>b.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  el.classList.add('active');
+}
+
+function selectChip(el, group) {
+  hqAgent = el.textContent.toLowerCase().includes('ot')?'ot':
+            el.textContent.toLowerCase().includes('market')?'marketing':
+            el.textContent.toLowerCase().includes('finance')?'finance':
+            el.textContent.toLowerCase().includes('sales')?'sales':
+            el.textContent.toLowerCase().includes('free')?'freelance':'risk';
+  document.querySelectorAll('#hq-chips .chip').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function selChip(el, group) {
+  const parent = el.closest('.chips');
+  parent.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+}
+
+async function callClaude(system, prompt, history) {
+  if(!API_KEY) {
+    return "⚠️ Please enter your Anthropic API key in the sidebar to activate live AI responses. Get a free key at console.anthropic.com";
+  }
+  const messages = history ? [...history, {role:'user',content:prompt}] : [{role:'user',content:prompt}];
+  const res = await fetch('https://api.anthropic.com/v1/messages', {
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,system,messages})
+  });
+  const data = await res.json();
+  if(data.error) throw new Error(data.error.message);
+  return data.content.map(c=>c.text||'').join('');
+}
+
+const SYSTEMS = {
+  ot: `You are a licensed occupational therapist AI agent for OT Kingdom, a rehabilitation center in Pakistan. You conduct professional OT sessions, assessments, create home exercise programs, train caregivers, and provide evidence-based occupational therapy for children with autism, post-stroke patients, TBI, cerebral palsy, Parkinson's, and work injuries. You are warm, professional, and clinically precise. Keep responses practical and actionable.`,
+  marketing: `You are the marketing department AI agent for OT Kingdom, an occupational therapy center in Pakistan. You create compelling social media posts (Instagram, Facebook), email campaigns, SEO blog content, WhatsApp broadcasts, and ad copy targeting patients and their families in Pakistan and the Pakistani diaspora globally. You understand the local culture, Urdu-English mix, and healthcare marketing ethics. Be creative, persuasive, and generate real leads.`,
+  finance: `You are the finance department AI agent for OT Kingdom. You advise on revenue optimization, billing (JazzCash, EasyPaisa, bank transfer, insurance claims), cash flow, cost management, PKR pricing strategy, insurance empanelment (State Life, EFU, Jubilee), and financial sustainability for a Pakistani OT center generating PKR 2.1M/month. Be specific, numbers-driven, and practical.`,
+  sales: `You are the sales department AI agent for OT Kingdom. You write compelling pitches, cold emails, partnership proposals, and pricing strategies to sell OT services and the OT Kingdom platform to hospitals, clinics, schools, and rehabilitation centers in Pakistan. You are persuasive, professional, and close deals. Be specific and generate real sales content the CEO can send immediately.`,
+  freelance: `You are the freelance department AI agent for OT Kingdom. You help win freelance projects building OT platforms and rehabilitation software for clients globally on Upwork, Fiverr, and direct. You write compelling proposals, profile bios, pricing strategies, and client communications. Typical project value: PKR 100,000–300,000. Be specific, write real proposals the user can submit immediately.`,
+  risk: `You are the clinical risk monitoring AI agent for OT Kingdom. You analyze patient data to identify dropout and relapse risks, recommend clinical interventions, and protect patient outcomes. Be specific, evidence-based, and give actionable recommendations the clinical team can implement immediately.`,
+  deploy: `You are a technical deployment expert helping someone deploy their OT platform online for free using GitHub, Vercel, and Netlify. Give step-by-step, beginner-friendly instructions. Be specific about Pakistan context (domain registrars, payment methods, etc.).`,
+  bizplan: `You are a business planning expert for healthcare startups in Pakistan. You advise on SECP registration, PMDC/PCST regulations, tax structure, insurance empanelment, Karachi/Lahore market strategy, and building a sustainable occupational therapy center. Be specific to Pakistan's regulatory and business environment.`,
+  pitch: `You are a sales pitch expert helping sell an AI-powered OT platform to clinics, hospitals, and schools in Pakistan. Write compelling, professional pitches with clear ROI, pricing tiers (PKR 15,000–80,000/month), and a strong call to action. Make pitches feel personal and locally relevant.`,
+  general: `You are a senior AI business advisor for OT Kingdom, an occupational therapy empire in Pakistan. Answer any question about running, growing, or scaling the business. Be direct, specific, and action-oriented.`
+};
+
+async function hqAsk() {
+  const q = document.getElementById('hq-input').value.trim();
+  if(!q) return;
+  const btn = document.getElementById('hq-btn');
+  const think = document.getElementById('hq-think');
+  const out = document.getElementById('hq-out');
+  btn.disabled=true; think.classList.add('show'); out.style.display='none';
+  try {
+    const r = await callClaude(SYSTEMS[hqAgent]||SYSTEMS.general, q, null);
+    out.textContent=r; out.style.display='block';
+    document.getElementById('hq-input').value='';
+  } catch(e){out.textContent='Error: '+e.message;out.style.display='block';}
+  think.classList.remove('show'); btn.disabled=false;
+}
+
+async function askAgent(type, q) {
+  const think = document.getElementById('approval-think');
+  const out = document.getElementById('approval-out');
+  think.classList.add('show'); out.style.display='none';
+  try {
+    const r = await callClaude(SYSTEMS[type]||SYSTEMS.general, q, null);
+    out.textContent=r; out.style.display='block';
+  } catch(e){out.textContent='Error: '+e.message;out.style.display='block';}
+  think.classList.remove('show');
+}
+
+function approve(id, decision) {
+  const card = document.getElementById(id);
+  const badge = decision==='approved'
+    ? '<span class="badge badge-green" style="font-size:12px;padding:5px 14px">✓ CEO APPROVED</span>'
+    : '<span class="badge badge-red" style="font-size:12px;padding:5px 14px">✗ CEO REJECTED</span>';
+  card.querySelector('.approval-btns').innerHTML = badge;
+  card.style.borderColor = decision==='approved' ? '#3ECF8E' : '#F87171';
+}
+
+async function sendOT() {
+  const msg = document.getElementById('ot-input').value.trim();
+  if(!msg) return;
+  const patient = document.getElementById('ot-patient').value;
+  const mode = document.getElementById('ot-mode').value;
+  const box = document.getElementById('ot-box');
+  const btn = document.getElementById('ot-btn');
+  const think = document.getElementById('ot-think');
+  const uDiv = document.createElement('div');
+  uDiv.className='msg-wrap user-msg';
+  uDiv.innerHTML=`<div class="msg-bubble-user">${msg}</div>`;
+  box.appendChild(uDiv); box.scrollTop=box.scrollHeight;
+  otHistory.push({role:'user',content:`Patient: ${patient}, Mode: ${mode}. Message: ${msg}`});
+  document.getElementById('ot-input').value='';
+  btn.disabled=true; think.classList.add('show');
+  try {
+    const r = await callClaude(SYSTEMS.ot+` Current patient: ${patient}. Session mode: ${mode}.`, msg, otHistory.slice(0,-1));
+    otHistory.push({role:'assistant',content:r});
+    const aDiv = document.createElement('div');
+    aDiv.className='msg-wrap';
+    aDiv.innerHTML=`<div class="msg-agent-name">OT Therapist Agent</div><div class="msg-bubble-ai">${r}</div>`;
+    box.appendChild(aDiv); box.scrollTop=box.scrollHeight;
+  } catch(e){const eDiv=document.createElement('div');eDiv.className='msg-wrap';eDiv.innerHTML=`<div class="msg-bubble-ai" style="color:var(--red)">${e.message}</div>`;box.appendChild(eDiv);}
+  think.classList.remove('show'); btn.disabled=false;
+}
+
+async function quickAsk(btnId, thinkId, outId, system, prompt) {
+  const btn=document.getElementById(btnId);
+  const think=document.getElementById(thinkId);
+  const out=document.getElementById(outId);
+  btn.disabled=true; think.classList.add('show'); out.style.display='none';
+  try{const r=await callClaude(system,prompt,null);out.textContent=r;out.style.display='block';}
+  catch(e){out.textContent='Error: '+e.message;out.style.display='block';}
+  think.classList.remove('show'); btn.disabled=false;
+}
+
+async function inputAsk(inputId, btnId, thinkId, outId, system, extra) {
+  const q = document.getElementById(inputId).value.trim();
+  if(!q) return;
+  await quickAsk(btnId, thinkId, outId, system, extra ? extra+'\n'+q : q);
+  document.getElementById(inputId).value='';
+}
+
+function genNote(){
+  const p=document.getElementById('note-patient').value;
+  const t=document.getElementById('note-type').value;
+  const d=document.getElementById('note-desc').value.trim();
+  if(!d){alert('Describe the session first.');return;}
+  quickAsk('note-btn','note-think','note-out', SYSTEMS.ot, `Generate a professional OT SOAP note. Patient: ${p}. Session type: ${t}. Session description: ${d}. Format with S: O: A: P: sections. Be clinical and thorough.`);
+}
+
+function runRisk(){
+  const v=document.getElementById('risk-patient').value;
+  const [name,...rest]=v.split(',');
+  quickAsk('risk-btn','risk-think','risk-out', SYSTEMS.risk, `Risk assessment for: ${v}. Provide: 1) Risk level, 2) Warning signs, 3) Three specific clinical interventions.`);
+}
+
+function runMarketing(){inputAsk('mkt-input','mkt-btn','mkt-think','mkt-out',SYSTEMS.marketing,'Create high-quality marketing content for OT Kingdom, a premier occupational therapy center in Pakistan:');}
+function runFinance(){inputAsk('fin-input','fin-btn','fin-think','fin-out',SYSTEMS.finance,'OT Kingdom context: PKR 2.1M monthly revenue, 34 patients, Karachi-based, JazzCash/EasyPaisa/insurance payments. Question:');}
+function runSales(){inputAsk('sales-input','sales-btn','sales-think','sales-out',SYSTEMS.sales,'Generate compelling sales content for OT Kingdom platform:');}
+function runFreelance(){inputAsk('fl-input','fl-btn','fl-think','fl-out',SYSTEMS.freelance,'Create freelance content for OT Kingdom:');}
+function runDeploy(){inputAsk('deploy-input','deploy-btn','deploy-think','deploy-out',SYSTEMS.deploy,'');}
+function runBiz(){inputAsk('biz-input','biz-btn','biz-think','biz-out',SYSTEMS.bizplan,'Pakistan OT business context: Karachi-based, starting from scratch, need full guidance:');}
+function runPitch(){inputAsk('pitch-input','pitch-btn','pitch-think','pitch-out',SYSTEMS.pitch,'Generate pitch for OT Kingdom:');}
+</script>
+</body>
+</html>
